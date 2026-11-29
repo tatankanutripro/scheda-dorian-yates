@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dorian Yates Team Tatanka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;700&display=swap">
+<style>
+/* Layout: copertina chiara rosso sangue, una colonna da manuale, una tabella per giorno con il TOP SET in evidenza */
+:root{
+  --bg:#ffffff; --surface:#f5f6f9; --fg:#141a2b; --muted:#5b6478; --line:#dde1ea;
+  --blood:#8b0000; --blood-soft:#fdf1f1; --head:#1e293b; --on-accent:#ffffff;
+  --display:"Oswald","Arial Narrow",Arial,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10131b; --surface:#181d29; --fg:#e9ecf3; --muted:#a2aabb; --line:#2a3142;
+  --blood:#e05252; --blood-soft:#2a1719; --head:#0a0f1c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10131b; --surface:#181d29; --fg:#e9ecf3; --muted:#a2aabb; --line:#2a3142;
+  --blood:#e05252; --blood-soft:#2a1719; --head:#0a0f1c; color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6}
+.inner{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero{padding-top:3.5rem;padding-bottom:2.5rem;text-align:center;border-bottom:1px solid var(--line)}
+.badge{display:inline-block;background:var(--blood);color:var(--on-accent);font-weight:700;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;padding:.45rem 1rem;border-radius:4px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,6.5vw,3.6rem);line-height:1.08;margin:1.2rem 0 .7rem;text-transform:uppercase;text-wrap:balance}
+.sub{color:var(--blood);font-weight:700;font-size:1.1rem;margin:0}
+.rule{width:60px;height:4px;background:var(--blood);margin:1.5rem auto}
+.meta{font-size:.92rem;color:var(--muted);display:grid;gap:.15rem}.meta b{color:var(--fg)}
+.dl{display:inline-block;margin-top:1.6rem;background:var(--blood);color:var(--on-accent);font-weight:700;text-decoration:none;padding:.85rem 1.5rem;border-radius:4px;letter-spacing:.05em;text-transform:uppercase;font-size:.85rem}
+.dl:hover,.dl:focus-visible{filter:brightness(1.15)}
+main{padding-block:2rem 3rem}
+.toc{border:1px solid var(--line);background:var(--surface);padding:1.2rem 1.4rem}
+.toc h2{font-family:var(--body);font-size:.95rem;color:var(--blood);letter-spacing:.1em;margin:0 0 .6rem;border:0;padding:0;text-transform:uppercase}
+.toc ol{margin:0;padding-left:1.2rem;display:grid;gap:.3rem;font-weight:600;font-size:.9rem}
+.toc a{color:var(--fg);text-decoration:none}.toc a:hover,.toc a:focus-visible{color:var(--blood);text-decoration:underline}
+h2{font-family:var(--display);font-weight:500;font-size:1.65rem;text-transform:uppercase;letter-spacing:.02em;margin:2.8rem 0 1rem;padding-bottom:.4rem;border-bottom:2px solid var(--blood);text-wrap:balance}
+h3{font-size:1.05rem;margin:1.6rem 0 .5rem}
+p{margin:0 0 1rem}
+.warn{background:var(--blood-soft);border-left:4px solid var(--blood);padding:1rem 1.2rem;font-size:.85rem;margin-bottom:1rem}
+.warn strong{display:block;color:var(--blood);text-transform:uppercase;margin-bottom:.3rem}
+.coach{background:var(--surface);border:1px solid var(--line);padding:1.2rem 1.3rem}
+.coach strong{display:block;font-size:1.05rem;margin-bottom:.5rem}
+.coach p:last-child{margin:0}
+ul.list{padding-left:1.3rem;display:grid;gap:.5rem}
+ul.list ul{list-style:circle;padding-left:1.3rem;display:grid;gap:.3rem;margin-top:.3rem}
+.day{font-family:var(--display);font-weight:500;color:var(--blood);font-size:1.2rem;text-transform:uppercase;margin:2rem 0 .7rem;padding-bottom:.3rem;border-bottom:2px solid var(--blood)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.9rem}
+th{background:var(--head);color:var(--on-accent);text-align:left;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;padding:.8rem}
+td{padding:.8rem;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:var(--surface)}
+td.ex{font-weight:700;width:25%}
+td.ts{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;background:var(--blood);color:var(--on-accent);font-size:.68rem;font-weight:700;letter-spacing:.03em;padding:.1rem .4rem;border-radius:3px;margin-right:.35rem}
+.rules{display:grid;gap:.8rem}
+.gold{background:var(--surface);border-left:4px solid var(--fg);padding:1rem 1.3rem}
+.gold h3{color:var(--blood);font-size:.95rem;text-transform:uppercase;margin:0 0 .4rem}
+.gold p{margin:0}
+.sign{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}
+.sign b{display:block}.sign span{font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="inner">
+    <span class="badge">Team Tatanka Powerbuilding</span>
+    <h1>Episodio 4<br>Dorian Yates · Blood &amp; Guts</h1>
+    <p class="sub">HIT Anni '90 · Manuale Ufficiale &amp; Scheda di Allenamento</p>
+    <div class="rule"></div>
+    <div class="meta">
+      <span>Programma: <b>12 Mesi di Powerbuilding Old School</b></span>
+      <span>Supervisione Tecnica: <b>Coach Mario (Head Coach TEAM TATANKA)</b></span>
+      <span>Focus: <b>High Intensity Training, Cedimento Sistemico &amp; Ipertrofia Estrema</b></span>
+    </div>
+    <a class="dl" href="scheda-dorian-yates-team-tatanka.pdf" download>Scarica la scheda in PDF</a>
+  </div>
+</header>
+
+<main class="inner">
+  <nav class="toc" aria-label="Indice">
+    <h2>Indice del manuale</h2>
+    <ol>
+      <li><a href="#intro">Disclaimer Medico &amp; Benvenuto del Coach Mario</a></li>
+      <li><a href="#filosofia">La Filosofia dell'HIT Anni '90 (Blood &amp; Guts)</a></li>
+      <li><a href="#scheda">Scheda Dettagliata di Allenamento (4 Split)</a></li>
+      <li><a href="#regole">Le 3 Regole d'Oro di Coach Mario</a></li>
+    </ol>
+  </nav>
+
+  <section id="intro">
+    <h2>1. Disclaimer Medico &amp; Benvenuto del Coach Mario</h2>
+    <div class="warn"><strong>Avviso di responsabilità e disclaimer medico</strong>Il programma descritto in questo manuale prevede un'intensità di allenamento estremamente elevata (High Intensity Training). Prima di intraprendere qualsiasi attività fisica di questo livello, consulta un medico abilitato. TEAM TATANKA e il Coach Mario declinano ogni responsabilità per infortuni o problemi di salute derivanti da un'esecuzione errata delle tecniche descritte o da un'idoneità fisica non adeguata.</div>
+    <div class="coach">
+      <strong>Messaggio dal Head Coach Mario</strong>
+      <p>Benvenuto nell'<b>Episodio 4</b> del nostro percorso di Powerbuilding Old School. Se sei arrivato fin qui, significa che hai la tempra necessaria per fare il salto di qualità definitivo.</p>
+      <p>Questo mese ci ispiriamo direttamente al metodo che ha dominato l'era degli anni '90: il <b>Blood &amp; Guts di Dorian Yates</b>. Dimentica il volume spazzatura, le chiacchiere in palestra e le serie terminate con il sorriso. Entriamo nel tempio del vero cedimento muscolare, strutturale e sistemico. Buon lavoro, atleta.</p>
+    </div>
+  </section>
+
+  <section id="filosofia">
+    <h2>2. La Filosofia dell'HIT Anni '90 (Blood &amp; Guts)</h2>
+    <p>Il principio cardine del sistema di Dorian Yates risiede nell'efficienza stimolatoria assoluta: stimolare la massima crescita muscolare nel minor tempo possibile, garantendo il recupero completo del Sistema Nervoso Centrale (SNC).</p>
+    <h3>I Pilastri del Metodo Yates:</h3>
+    <ul class="list">
+      <li><strong>1 Sola Serie di Lavoro (TOP SET):</strong> Dopo il riscaldamento, si esegue un'unica serie portata oltre il cedimento concentrico totale. Ogni singola fibra deve essere reclutata.</li>
+      <li><strong>Riscaldamento Piramidale:</strong> Le serie di riscaldamento servono unicamente a preparare le articolazioni e lubrificare la cartilagine, senza produrre acido lattico o affaticare le fibre target.</li>
+      <li><strong>Tecniche di Intensità Estrema:</strong>
+        <ul>
+          <li><em>Rest-Pause:</em> Raggiunto il cedimento, si riposa 10 secondi esatti prima di spremere altre 2-3 ripetizioni letali.</li>
+          <li><em>Eccentriche Controllate:</em> Negative rallentate a 4-5 secondi per distruggere il tessuto muscolare nella fase di massimo carico.</li>
+          <li><em>Ripetizioni Forzate e Parziali:</em> Assistenza minima del partner per superare lo sticking point o colpi a raggio ridotto finale.</li>
+        </ul>
+      </li>
+      <li><strong>Frequenza &amp; Supercompensazione:</strong> 4 giorni di allenamento a settimana alternati a giorni di riposo totale. Senza riposo, l'HIT non produce crescita ma sovrallenamento.</li>
+    </ul>
+  </section>
+
+  <section id="scheda">
+    <h2>3. Scheda Dettagliata di Allenamento (4 Split)</h2>
+
+    <p class="day">Giorno 1: Petto &amp; Bicipiti</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Esercizio</th><th>Riscaldamento</th><th>Top set (target)</th><th>Tecnica di intensità &amp; note</th></tr></thead>
+      <tbody>
+        <tr><td class="ex">Distensioni Panca Inclinata</td><td>2 serie piramidali</td><td class="ts"><span class="tag">1 TOP SET</span>6-8 rep</td><td>Rest-Pause (10s di pausa post-cedimento per +2-3 rep)</td></tr>
+        <tr><td class="ex">Croci Panca Inclinata Manubri</td><td>1 serie leggera</td><td class="ts"><span class="tag">1 TOP SET</span>8-10 rep</td><td>Eccentrica controllata di 4 secondi ad ogni rep</td></tr>
+        <tr><td class="ex">Curl Bicipiti Bilanciere Sagomato</td><td>2 serie piramidali</td><td class="ts"><span class="tag">1 TOP SET</span>6-8 rep</td><td>2 Ripetizioni Forzate finali con lo spotter</td></tr>
+        <tr><td class="ex">Curl al Cavo Panca Scott</td><td>-</td><td class="ts"><span class="tag">1 TOP SET</span>8-10 rep</td><td>Contrazione di picco isometrica di 2 secondi in cima</td></tr>
+      </tbody>
+    </table></div>
+
+    <p class="day">Giorno 2: Gambe &amp; Addominali</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Esercizio</th><th>Riscaldamento</th><th>Top set (target)</th><th>Tecnica di intensità &amp; note</th></tr></thead>
+      <tbody>
+        <tr><td class="ex">Leg Extension</td><td>2 serie leggere</td><td class="ts"><span class="tag">1 TOP SET</span>10-12 rep</td><td>Pre-affaticamento: cedimento concentrico assoluto</td></tr>
+        <tr><td class="ex">Leg Press Pesante / Hack Squat</td><td>2 serie piramidali</td><td class="ts"><span class="tag">1 TOP SET</span>8-10 rep</td><td>Profondità massima, cedimento muscolare e totale</td></tr>
+        <tr><td class="ex">Leg Curl Sdraiato</td><td>2 serie leggere</td><td class="ts"><span class="tag">1 TOP SET</span>8-10 rep</td><td>Rest-Pause (10s di pausa post-cedimento)</td></tr>
+        <tr><td class="ex">Stacco Rumeno con Bilanciere</td><td>1 serie leggera</td><td class="ts"><span class="tag">1 TOP SET</span>8-10 rep</td><td>Focus su allungamento femorali, esecuzione impeccabile</td></tr>
+        <tr><td class="ex">Calf Machine in Piedi</td><td>1 serie leggera</td><td class="ts"><span class="tag">1 TOP SET</span>10-12 rep</td><td>Contrazione isometrica di 3 secondi in massimo accorciamento</td></tr>
+      </tbody>
+    </table></div>
+
+    <p class="day">Giorno 3: Spalle &amp; Tricipiti</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Esercizio</th><th>Riscaldamento</th><th>Top set (target)</th><th>Tecnica di intensità &amp; note</th></tr></thead>
+      <tbody>
+        <tr><td class="ex">Lento Avanti Smith Machine / Manubri</td><td>2 serie piramidali</td><td class="ts"><span class="tag">1 TOP SET</span>6-8 rep</td><td>Rest-Pause (10s pausa post-cedimento)</td></tr>
+        <tr><td class="ex">Alzate Laterali con Manubri</td><td>2 serie leggere</td><td class="ts"><span class="tag">1 TOP SET</span>8-10 rep</td><td>Ripetizioni parziali finali dal punto di cedimento</td></tr>
+        <tr><td class="ex">Pushdown Tricipiti al Cavo</td><td>2 serie leggere</td><td class="ts"><span class="tag">1 TOP SET</span>8-10 rep</td><td>Cedimento meccanico completo</td></tr>
+        <tr><td class="ex">French Press Panca Inclinata</td><td>1 serie leggera</td><td class="ts"><span class="tag">1 TOP SET</span>6-8 rep</td><td>Fase eccentrica rallentata (4 secondi)</td></tr>
+      </tbody>
+    </table></div>
+
+    <p class="day">Giorno 4: Schiena &amp; Posteriore</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Esercizio</th><th>Riscaldamento</th><th>Top set (target)</th><th>Tecnica di intensità &amp; note</th></tr></thead>
+      <tbody>
+        <tr><td class="ex">Pullover al Cavo / Macchina</td><td>2 serie leggere</td><td class="ts"><span class="tag">1 TOP SET</span>8-10 rep</td><td>Pre-affaticamento isolato per il gran dorsale</td></tr>
+        <tr><td class="ex">Rematore YATES Presa Inversa</td><td>2 serie piramidali</td><td class="ts"><span class="tag">1 TOP SET</span>6-8 rep</td><td>Massimo sovraccarico progressivo, busto a 70°</td></tr>
+        <tr><td class="ex">Pulley Basso Presa Stretta</td><td>1 serie leggera</td><td class="ts"><span class="tag">1 TOP SET</span>8-10 rep</td><td>Rest-Pause post-cedimento</td></tr>
+        <tr><td class="ex">Stacco dal Deficit / Iperestensioni</td><td>1 serie leggera</td><td class="ts"><span class="tag">1 TOP SET</span>6-8 rep</td><td>Carico pesante, focus su catena posteriore ed erettori</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="regole">
+    <h2>4. Le 3 Regole d'Oro di Coach Mario per l'HIT</h2>
+    <div class="rules">
+      <div class="gold"><h3>1. "L'ego va lasciato fuori dalla porta"</h3><p>Non importa quanto peso sposti se non stai isolando il target muscolare. Nell'HIT conta esclusivamente la qualità del cedimento. Muovere il carico barando vanifica l'effetto dell'unica TOP SET.</p></div>
+      <div class="gold"><h3>2. "La serie di lavoro è una sola"</h3><p>Non conservare energia per dopo. Quando approcci la TOP SET devi dare il 100% dell'intensità mentale e fisica. Se senti di poter fare una seconda serie di lavoro, significa che non hai spinto davvero al limite nella prima.</p></div>
+      <div class="gold"><h3>3. "Nutrizione e integrazione indispensabili"</h3><p>L'allenamento HIT distrugge le riserve di glicogeno e crea un danno muscolare profondo. Senza un adeguato surplus calorico, apporto proteico e tempismo nutrizionale, l'HIT porta al sovrallenamento invece che all'ipertrofia.</p></div>
+    </div>
+    <div class="sign"><b>Mario | Head Coach TEAM TATANKA</b><span>12 Mesi di Powerbuilding Old School · All Rights Reserved</span></div>
+  </section>
+</main>
+</body>
+</html>
